@@ -25,7 +25,7 @@ repositories {
     mavenLocal()
     mavenCentral()
     maven {
-        url = uri("https://maven.anye.dev/maven")
+        url = uri("https://repo.anye.dev/public/maven")
     }
 }
 configurations {

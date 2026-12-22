@@ -61,7 +61,7 @@ jobs:
         uses: kduma-OSS/serverless-registry-action/publish@v1
         with:
           ecosystem: maven
-          registry: https://maven.anye.dev
+          registry: https://repo.anye.dev
           from-dir: build/repo
           coords: dev.anye:core
           version: ${{ steps.version.outputs.version }}
