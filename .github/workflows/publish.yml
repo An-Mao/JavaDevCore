@@ -34,15 +34,16 @@ jobs:
         id: version
         shell: bash
         run: |
-          VERSION=$(grep '^version=' gradle.properties | head -n 1 | cut -d= -f2-)
-
-          if [ -z "$VERSION" ]; then
-            echo "错误：gradle.properties 中未找到 version"
-            exit 1
-          fi
-
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "Publishing version: $VERSION"
+            VERSION=$(./gradlew -q properties | awk -F': ' '$1 == "version" {print $2; exit}')
+  
+            if [ -z "$VERSION" ] || [ "$VERSION" = "unspecified" ]; then
+              echo "::error::无法读取 Gradle 项目版本，请检查 gradle.properties"
+              exit 1
+            fi
+  
+            echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+            echo "Publishing version: $VERSION"
+  
 
       - name: Build Maven Repository
         shell: bash
