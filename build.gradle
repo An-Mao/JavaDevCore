@@ -8,10 +8,6 @@ plugins {
     id 'maven-publish'
     id 'application'
 }
-//
-//def baseName = "core"
-//def mainC = "dev.anye.core.Core"
-//sourceCompatibility = '21' // 适当的 Java 版本
 
 group = findProperty('group')
 version = findProperty('version')
@@ -29,9 +25,7 @@ repositories {
     mavenLocal()
     mavenCentral()
     maven {
-        name = "AnYeLocalRepo"
-        allowInsecureProtocol = true
-        url = uri((System.getenv("LOCAL_MAVEN") ?: "https://maven.anye.dev") + "/repository/maven-public")
+        url = uri("https://maven.anye.dev/maven")
     }
 }
 configurations {
