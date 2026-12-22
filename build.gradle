@@ -13,10 +13,15 @@ plugins {
 //def mainC = "dev.anye.core.Core"
 //sourceCompatibility = '21' // 适当的 Java 版本
 
+group = findProperty('group')
+version = findProperty('version')
+def baseName = findProperty('baseName')
+
 java {
     sourceCompatibility = '17'
     targetCompatibility = '17'
     withSourcesJar()
+    withJavadocJar()
 }
 
 
@@ -125,22 +130,35 @@ publishing {
     publications {
         mavenJava(MavenPublication) {
             from components.java
-            groupId = group
-            artifactId = baseName
-            version = version
+
+            groupId = project.group.toString()
+            artifactId = project.baseName
+            version = project.version.toString()
+
+            // groupId = group
+            // artifactId = baseName
+            // version = version
+            // pom {
+            //     name = 'Core'
+            //     description = 'A Java library'
+            //     url = 'https://github.com/An-Mao/JavaDevCore'
+            // }
         }
     }
     repositories {
-        mavenLocal()
         maven {
-            name = "GitHubJavaRepo"
-            url = uri("https://maven.pkg.github.com/An-Mao/JavaRepo")
-            credentials {
-                username = "An-Mao"
-                password = "ghp_" + System.getenv("GTT")
-            }
+            name = 'LocalDir'
+            url = layout.buildDirectory.dir('repo')
         }
-
+        // mavenLocal()
+        // maven {
+        //     name = "GitHubJavaRepo"
+        //     url = uri("https://maven.pkg.github.com/An-Mao/JavaRepo")
+        //     credentials {
+        //         username = "An-Mao"
+        //         password = "ghp_" + System.getenv("GTT")
+        //     }
+        // }
         /*maven {
             name = "LocalRepo"
             allowInsecureProtocol = true
@@ -178,4 +196,10 @@ application {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+}
+
+tasks.withType(Javadoc).configureEach {
+    options.encoding = 'UTF-8'
+    options.charSet = 'UTF-8'
+    options.addBooleanOption('Xdoclint:none', true)
 }

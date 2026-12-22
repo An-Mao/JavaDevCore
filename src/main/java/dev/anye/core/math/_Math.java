@@ -9,6 +9,22 @@ import java.util.Random;
 import java.util.Stack;
 
 public final class _Math {
+	private _Math(){}
+	public static boolean inCircle(float cx,float cy, float x,float y,float r){
+		float dx = x - cx;
+		float dy = y - cy;
+		return Math.sqrt(dx * dx + dy * dy) <= r;
+	}
+	public static boolean inCircle(int cx,int cy, int x,int y,int r){
+		int dx = x - cx;
+		double dy = (double)y - cy;
+		return Math.sqrt(dx * dx + dy * dy) <= r;
+	}
+	public static boolean inCircle(double cx,double cy, double x,double y,double r){
+		double dx = x - cx;
+		double dy = y - cy;
+		return Math.sqrt(dx * dx + dy * dy) <= r;
+	}
 
 	/**
 	 * 将值限制到（a,b）
